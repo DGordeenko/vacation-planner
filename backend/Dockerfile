@@ -3,7 +3,7 @@
 # Обновления digest предлагает Dependabot (.github/dependabot.yml).
 
 # --- Сборка зависимостей -------------------------------------------------
-FROM python:3.12-slim@sha256:e695ab189fa2d082b1c61c69a6b888a5adeca61ceeccad107b1ed2a125721a9e AS builder
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 
 # Вход по Kerberos нужен не везде, а тянет системные библиотеки MIT Kerberos —
 # включается при сборке: docker build --build-arg WITH_KERBEROS=1 (docs/11-sso-setup.md).
@@ -24,7 +24,7 @@ RUN python -m venv /opt/venv \
     fi
 
 # --- Образ приложения ----------------------------------------------------
-FROM python:3.12-slim@sha256:e695ab189fa2d082b1c61c69a6b888a5adeca61ceeccad107b1ed2a125721a9e AS runtime
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS runtime
 
 ARG WITH_KERBEROS=0
 
